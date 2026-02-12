@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 2: Join Array</title>
+</head>
+<body>
+    <p id="demo"></p>
+    <script>
+        const myColor=["Red","Green","White","Black"];
+        let result="";
+        for(let i=0; i<myColor.length;i++){
+            result+=myColor[i];
+            if (i<myColor.length-1){
+                result+=",";
+            }
+            document.getElementById("demo").innerHTML=result;
+        }
+    </script>
+</body>
+</html>

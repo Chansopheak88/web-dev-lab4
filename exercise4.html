@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Exercise 4: Caesar Cipher</title>
+</head>
+<body class="p-10 flex flex-col items-center bg-base-200 min-h-screen">
+    <div class="card w-96 bg-base-100 shadow-xl p-6 gap-4">
+        <h2 class="text-xl font-bold text-center">Caesar Cipher</h2>
+        <input type="text" id="inputText" placeholder="Enter message" class="input input-bordered w-full"/>
+        <input type="number" id="shift" placeholder="Shift number (e.g., 3)" class="input input-bordered w-full" />
+
+        <div class="flex gap-2">
+            <button onclick="cipherAction(true)" class="btn btn-primary flex-1">Encrypt</button>
+            <button onclick="cipherAction(false)" class="btn btn-secondary flex-1">Decrypt</button>
+        </div>
+        <div class="mt-4 p-4 bg-slate-100 rounded-lg">
+            <p class="font-bold">Result:</p>
+            <p id="outputResult" class="break-words italic">---</p>
+        </div>
+    </div>
+    <script>
+        function caesarCipher(text, shift,encrypt=true){
+            if (!encrypt) shift=(26-(shift%26)) % 26;
+            return text.split('').map(char=>{
+                if(char.match(/[a-z]/i)){
+                    let code=char.charCodeAt(0);
+                    let base=(code>=65 && code<=90) ? 65:97;
+                    return String.fromCharCode(((code-base+shift)%26)+base);
+                }
+                return char;
+            }).join('');
+        }
+        function cipherAction(isEncrypt){
+            let text=document.getElementById("inputText").value;
+            let shiftValue=parseInt(document.getElementById("shift").value) || 0;
+            let result=caesarCipher(text,shiftValue,isEncrypt);
+            document.getElementById("outputResult").textContent=result;
+        }
+    </script>
+</body>
+</html>

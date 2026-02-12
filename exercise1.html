@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check leap year</title>
+</head>
+<body>
+    <button onclick="checkLeapYear()">Check Leap year</button>
+    <p id="result"></p>
+    <script>
+        function checkLeapYear(){
+            let year = prompt("Please enter a year:")
+            if((year%4===0 && year%100!==0) || (year%400===0)){
+                text=year + "is a leap year";
+            }else{
+                text=year + "is not a leap year";
+            }
+            document.getElementById("result").innerHTML=text;
+        }
+    </script>
+</body>
+</html>
